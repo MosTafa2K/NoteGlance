@@ -19,7 +19,7 @@ const AddNoteModal = ({ onClose, onAddNote }) => {
       id: Date.now(),
       text,
       color,
-      time: new Date(),
+      time: new Date().toLocaleString(),
       pinned: false,
     };
     onAddNote(newNote);
