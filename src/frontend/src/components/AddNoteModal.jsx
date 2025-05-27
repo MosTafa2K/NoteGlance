@@ -16,7 +16,7 @@ const AddNoteModal = ({ onClose, onAddNote }) => {
   const handleSubmit = () => {
     if (!text.trim()) return;
     const newNote = {
-      id: Date.now(),
+      id: Math.floor(Math.random() * (10 - 1 + 1)) + 1,
       text,
       color,
       time: new Date().toLocaleString(),
