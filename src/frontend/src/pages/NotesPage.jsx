@@ -55,7 +55,7 @@ const NotesPage = () => {
                 {/* 🔸 Pinned Notes Section */}
                 {notes.some(note => note.pinned) && (
                     <>
-                        <h2 className="text-xl font-semibold mb-4">Pinned Notes</h2>
+                        <h2 className="text-xl font-semibold mb-4">Pinned Notes 📌</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch mb-10">
                             {notes
                                 .filter(note => note.pinned)
@@ -63,7 +63,7 @@ const NotesPage = () => {
                                     <NoteCard
                                         key={note.id}
                                         {...note}
-                                        onDelete={() => {handleDeleteNote(note.id)}}
+                                        onDelete={() => handleDeleteNote(note.id)}
                                         onTogglePin={() => handleTogglePin(note.id)}
                                     />
                                 ))}
@@ -74,7 +74,7 @@ const NotesPage = () => {
                 {/* 🔹 Other Notes Section */}
                 {notes.some(note => !note.pinned) && (
                     <>
-                        <h2 className="text-xl font-semibold mb-4">Other Notes</h2>
+                        <h2 className="text-xl font-semibold mb-4">Other Notes 📄</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                             {notes
                                 .filter(note => !note.pinned)
@@ -82,7 +82,7 @@ const NotesPage = () => {
                                     <NoteCard
                                         key={note.id}
                                         {...note}
-                                        onDelete={() => {handleDeleteNote(note.id)}}
+                                        onDelete={() => handleDeleteNote(note.id)}
                                         onTogglePin={() => handleTogglePin(note.id)}
                                     />
                                 ))}
