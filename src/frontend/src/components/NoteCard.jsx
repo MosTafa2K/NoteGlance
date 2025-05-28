@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
-import { Pencil, MoreVertical,  } from "lucide-react";
+import { Pencil, MoreVertical } from "lucide-react";
 import NoteMenu from "./NoteMenu";
+import { formatDateTime } from "../utils/formatDate";
+
 
 const NoteCard = ({ id, text, created_at, color, pinned, onDelete, onTogglePin }) => {
 
@@ -42,10 +44,8 @@ const NoteCard = ({ id, text, created_at, color, pinned, onDelete, onTogglePin }
             <div className="text-sm font-medium text-black pr-6">
                 {text}
             </div>
-
-            
             <div className="flex items-center justify-between text-xs text-gray-700 mt-4">
-                <span>{created_at}</span>
+                <span>{formatDateTime(created_at)}</span>
                 <div className="flex items-center gap-2">
                     <Pencil size={16} className="hover:text-white cursor-pointer" />
                 </div>
