@@ -12,6 +12,7 @@ const COLORS = [
 const AddNoteModal = ({ onClose, onAddNote }) => {
   const [text, setText] = useState("");
   const [color, setColor] = useState(COLORS[0].value);
+  const [pinned, setPinned] = useState(false);
 
   const handleSubmit = () => {
     if (!text.trim()) return;
@@ -20,7 +21,7 @@ const AddNoteModal = ({ onClose, onAddNote }) => {
       text,
       color,
       time: new Date().toLocaleString(),
-      pinned: false,
+      pinned: pinned,
     };
     onAddNote(newNote);
     onClose();
@@ -55,6 +56,19 @@ const AddNoteModal = ({ onClose, onAddNote }) => {
               ></div>
             ))}
           </div>
+        </div>
+        <div className="flex items-center justify-between mb-4">
+          <label htmlFor="pinned" className="text-sm font-medium">
+            Pin this note?
+          </label>
+          <button
+            onClick={() => setPinned(!pinned)}
+            className={`w-10 h-6 flex items-center rounded-full p-1 transition-colors duration-300 ${pinned ? "bg-blue-600" : "bg-gray-300"}`}
+          >
+            <div
+              className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 ${pinned ? "translate-x-4" : "translate-x-0"}`}
+            />
+          </button>
         </div>
         <button
           className="bg-black text-white px-4 py-2 rounded-md hover:opacity-90 w-full"
