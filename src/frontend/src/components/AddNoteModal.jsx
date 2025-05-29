@@ -9,21 +9,31 @@ const COLORS = [
   { name: "Yellow", value: "bg-yellow-300" },
 ];
 
-const AddNoteModal = ({ onClose, onAddNote }) => {
-  const [text, setText] = useState("");
-  const [color, setColor] = useState(COLORS[0].value);
-  const [pinned, setPinned] = useState(false);
+const AddNoteModal = ({ onClose, onAddNote, noteToEdit = null, onUpdateNote }) => {
+  const [text, setText] = useState(noteToEdit ? noteToEdit.text : "");
+  const [color, setColor] = useState(noteToEdit ? noteToEdit.color : COLORS[0].value);
+  const [pinned, setPinned] = useState(noteToEdit ? noteToEdit.pinned : false);
 
   const handleSubmit = () => {
     if (!text.trim()) return;
-    const newNote = {
-      id: Math.floor(Math.random() * (10 - 1 + 1)) + 1,
+
+    const updateNote = {
+      ...noteToEdit,
       text,
       color,
-      time: new Date().toLocaleString(),
-      pinned: pinned,
+      pinned,
     };
-    onAddNote(newNote);
+    if (noteToEdit) {
+      onUpdateNote(updateNote);
+    } else {
+      const newNote = {
+        text,
+        color,
+        pinned: pinned,
+      };
+      onAddNote(newNote);
+    }
+
     onClose();
   };
 
@@ -36,7 +46,7 @@ const AddNoteModal = ({ onClose, onAddNote }) => {
         >
           <X />
         </button>
-        <h2 className="text-xl font-bold mb-4">Add a Note</h2>
+        <h2 className="text-xl font-bold mb-4">{noteToEdit ? "Edit Note" : "Add Note"}</h2>
         <textarea
           className="w-full p-3 border rounded-md mb-4 resize-none focus:outline-none"
           rows={4}
@@ -74,7 +84,7 @@ const AddNoteModal = ({ onClose, onAddNote }) => {
           className="bg-black text-white px-4 py-2 rounded-md hover:opacity-90 w-full"
           onClick={handleSubmit}
         >
-          Add Note
+          {noteToEdit ? "Update Note" : "Add Note"}
         </button>
       </div>
     </div>

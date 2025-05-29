@@ -10,6 +10,8 @@ const API_URL = "http://localhost:8000/api/v1/notes/";
 const NotesPage = () => {
     const [showModal, setShowModal] = useState(false);
     const [notes, setNotes] = useState([]);
+    const [noteToEdit, setNoteToEdit] = useState(null);
+
 
     useEffect(() => {
         const fetchNotes = async () => {
@@ -31,6 +33,16 @@ const NotesPage = () => {
             setNotes((prev) => [res.data, ...prev]);
         });
     };
+
+    const handleUpdateNote = async (updatedNote) => {
+        await axios.patch(`${API_URL}${updatedNote.id}/`, updatedNote).then(res => {
+            setNotes((prevNotes) =>
+                prevNotes.map((note) => (note.id === res.data.id ? res.data : note))
+            );
+        });
+    };
+
+
     const handleDeleteNote = async (id) => {
         await axios.delete(`${API_URL}${id}/`).then(() => {
             setNotes((prev) => prev.filter((note) => note.id !== id));
@@ -68,6 +80,10 @@ const NotesPage = () => {
                                         {...note}
                                         onDelete={() => handleDeleteNote(note.id)}
                                         onTogglePin={() => handleTogglePin(note.id)}
+                                        onEdit={() => {
+                                            setNoteToEdit(note);
+                                            setShowModal(true);
+                                        }}
                                     />
                                 ))}
                         </div>
@@ -87,6 +103,10 @@ const NotesPage = () => {
                                         {...note}
                                         onDelete={() => handleDeleteNote(note.id)}
                                         onTogglePin={() => handleTogglePin(note.id)}
+                                        onEdit={() => {
+                                            setNoteToEdit(note);
+                                            setShowModal(true);
+                                        }}
                                     />
                                 ))}
                         </div>
@@ -94,10 +114,15 @@ const NotesPage = () => {
                 )}
             </div>
 
-            {showModal && (
+            {(showModal || noteToEdit) && (
                 <AddNoteModal
-                    onClose={() => setShowModal(false)}
+                    onClose={() => {
+                        setShowModal(false);
+                        setNoteToEdit(null);
+                    }}
                     onAddNote={handleAddNote}
+                    onUpdateNote={handleUpdateNote}
+                    noteToEdit={noteToEdit}
                 />
             )}
         </>
